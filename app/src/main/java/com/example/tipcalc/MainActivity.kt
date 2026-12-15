@@ -28,6 +28,7 @@ class MainActivity : ComponentActivity() {
 fun TipCalcScreen() {
     var orderAmount by remember { mutableStateOf("") }
     var dishCount by remember { mutableStateOf("") }
+    var tipPercent by remember { mutableFloatStateOf(0f) }
 
     Column(
         modifier = Modifier
@@ -57,6 +58,25 @@ fun TipCalcScreen() {
                 modifier = Modifier.width(100.dp),
                 singleLine = true
             )
+        }
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        Text("Чаевые: ${tipPercent.toInt()}%")
+
+        Slider(
+            value = tipPercent,
+            onValueChange = { tipPercent = it },
+            valueRange = 0f..25f,
+            steps = 24
+        )
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text("0")
+            Text("25")
         }
     }
 }
