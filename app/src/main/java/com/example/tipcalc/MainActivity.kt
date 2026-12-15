@@ -29,7 +29,16 @@ fun TipCalcScreen() {
     var orderAmount by remember { mutableStateOf("") }
     var dishCount by remember { mutableStateOf("") }
     var tipPercent by remember { mutableFloatStateOf(0f) }
+    val dishes = dishCount.toIntOrNull()
 
+    val discount = when {
+        dishes == null || dishes <= 0 -> 0
+        dishes in 1..2 -> 3
+        dishes in 3..5 -> 5
+        dishes in 6..10 -> 7
+        dishes > 10 -> 10
+        else -> 0
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -77,6 +86,28 @@ fun TipCalcScreen() {
         ) {
             Text("0")
             Text("25")
+        }
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        Text("Скидка:")
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            listOf(3, 5, 7, 10).forEach { percent ->
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    RadioButton(
+                        selected = discount == percent,
+                        onClick = null
+                    )
+                    Text("$percent%")
+                }
+            }
         }
     }
 }
